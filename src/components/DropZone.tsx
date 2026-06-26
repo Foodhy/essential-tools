@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { formatBytes } from '../lib/files'
+import FilePreview from './FilePreview'
 
 interface DropZoneProps {
   accept?: string
@@ -7,6 +8,8 @@ interface DropZoneProps {
   files: File[]
   onFiles: (files: File[]) => void
   hint?: string
+  /** Show an inline preview (image/video/audio/PDF) for each file. Default true. */
+  preview?: boolean
 }
 
 export default function DropZone({
@@ -15,6 +18,7 @@ export default function DropZone({
   files,
   onFiles,
   hint,
+  preview = true,
 }: DropZoneProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [over, setOver] = useState(false)
@@ -65,22 +69,29 @@ export default function DropZone({
           {files.map((f, i) => (
             <li
               key={`${f.name}-${i}`}
-              className="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2 text-sm"
+              className="rounded-lg bg-white/5 p-3 text-sm"
             >
-              <span className="truncate text-gray-200">{f.name}</span>
-              <span className="flex items-center gap-3">
-                <span className="text-gray-500">{formatBytes(f.size)}</span>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    onFiles(files.filter((_, j) => j !== i))
-                  }}
-                  className="text-gray-500 hover:text-red-400"
-                  aria-label="Remove"
-                >
-                  ✕
-                </button>
-              </span>
+              <div className="flex items-center justify-between">
+                <span className="truncate text-gray-200">{f.name}</span>
+                <span className="flex items-center gap-3">
+                  <span className="text-gray-500">{formatBytes(f.size)}</span>
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      onFiles(files.filter((_, j) => j !== i))
+                    }}
+                    className="text-gray-500 hover:text-red-400"
+                    aria-label="Remove"
+                  >
+                    ✕
+                  </button>
+                </span>
+              </div>
+              {preview && (
+                <div className="mt-3">
+                  <FilePreview file={f} compact={multiple} />
+                </div>
+              )}
             </li>
           ))}
         </ul>

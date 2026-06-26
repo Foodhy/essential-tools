@@ -17,3 +17,36 @@ body {
   font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
+
+/* Dual-handle video trimmer: stacked range inputs whose tracks ignore pointer
+   events so only the draggable thumbs are interactive. */
+.trim-handle {
+  pointer-events: none;
+}
+.trim-handle::-webkit-slider-thumb {
+  pointer-events: auto;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 28px;
+  border-radius: 4px;
+  background: #a78bfa;
+  border: 2px solid #0a0a0f;
+  cursor: ew-resize;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+.trim-handle::-moz-range-thumb {
+  pointer-events: auto;
+  width: 14px;
+  height: 28px;
+  border-radius: 4px;
+  background: #a78bfa;
+  border: 2px solid #0a0a0f;
+  cursor: ew-resize;
+}
+.trim-handle::-webkit-slider-runnable-track {
+  background: transparent;
+}
+.trim-handle::-moz-range-track {
+  background: transparent;
+}

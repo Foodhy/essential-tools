@@ -25,6 +25,8 @@ interface MediaToolProps {
   options?: (file: File) => ReactNode
   /** Build the ffmpeg job; return null if options are incomplete. */
   buildJob: (file: File) => MediaJob | null
+  /** Show DropZone's generic file preview. Off when options render their own. */
+  preview?: boolean
 }
 
 export default function MediaTool({
@@ -36,6 +38,7 @@ export default function MediaTool({
   runLabel,
   options,
   buildJob,
+  preview = true,
 }: MediaToolProps) {
   const [files, setFiles] = useState<File[]>([])
   const [busy, setBusy] = useState(false)
@@ -82,7 +85,7 @@ export default function MediaTool({
 
   return (
     <ToolLayout title={title} icon={icon} description={description}>
-      <DropZone accept={accept} files={files} onFiles={setFiles} hint={hint} />
+      <DropZone accept={accept} files={files} onFiles={setFiles} hint={hint} preview={preview} />
 
       {file && options && <div className="mt-5 space-y-5">{options(file)}</div>}
 

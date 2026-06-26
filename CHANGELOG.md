@@ -7,6 +7,15 @@ releases while pre-1.0.
 ## [Unreleased]
 
 ### Added
+- **File previews** before processing: every tool now shows what it's about to
+  work on. Images render inline with pixel dimensions, video/audio get a player
+  with duration, PDFs show a rendered first-page thumbnail with page count
+  (`FilePreview`, wired into the shared `DropZone`).
+- **Visual trim** for Trim Video: a dual-handle timeline over the video with a
+  live clip-length readout and "Start/End at playhead" buttons, so you see
+  exactly how much will be cut (`VideoTrimmer`).
+- **Visual page picker** for Split PDF: a thumbnail grid where you click pages
+  to select them; the range box stays in sync (`PdfPageGrid`).
 - Hero banner (`assets/hero.png`) built from real screenshots of the app UI,
   embedded at the top of the README.
 
