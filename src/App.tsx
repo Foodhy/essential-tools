@@ -27,6 +27,21 @@ import TextDiff from './tools/text-diff/TextDiff'
 import ColorTool from './tools/color/ColorTool'
 import WordCount from './tools/word-count/WordCount'
 import Timestamp from './tools/timestamp/Timestamp'
+import PdfWatermark from './tools/pdf-watermark/PdfWatermark'
+import PdfPageNumbers from './tools/pdf-page-numbers/PdfPageNumbers'
+import PdfOrganize from './tools/pdf-organize/PdfOrganize'
+import ImageCrop from './tools/image-crop/ImageCrop'
+import ImageWatermark from './tools/image-watermark/ImageWatermark'
+import ExifTool from './tools/exif/ExifTool'
+import AudioConvert from './tools/audio-convert/AudioConvert'
+import AudioTrim from './tools/audio-trim/AudioTrim'
+import VideoCompress from './tools/video-compress/VideoCompress'
+import ExtractFrames from './tools/extract-frames/ExtractFrames'
+import JwtDecoder from './tools/jwt/JwtDecoder'
+import RegexTester from './tools/regex/RegexTester'
+import EncodeTool from './tools/encode/EncodeTool'
+import NumberBase from './tools/number-base/NumberBase'
+import LoremIpsum from './tools/lorem/LoremIpsum'
 
 export default function App() {
   return (
@@ -60,6 +75,21 @@ export default function App() {
         <Route path="/data/color" element={<ColorTool />} />
         <Route path="/data/word-count" element={<WordCount />} />
         <Route path="/data/timestamp" element={<Timestamp />} />
+        <Route path="/pdf/watermark" element={<PdfWatermark />} />
+        <Route path="/pdf/page-numbers" element={<PdfPageNumbers />} />
+        <Route path="/pdf/organize" element={<PdfOrganize />} />
+        <Route path="/image/crop" element={<ImageCrop />} />
+        <Route path="/image/watermark" element={<ImageWatermark />} />
+        <Route path="/image/exif" element={<ExifTool />} />
+        <Route path="/av/audio-convert" element={<AudioConvert />} />
+        <Route path="/av/audio-trim" element={<AudioTrim />} />
+        <Route path="/av/compress" element={<VideoCompress />} />
+        <Route path="/av/frames" element={<ExtractFrames />} />
+        <Route path="/data/jwt" element={<JwtDecoder />} />
+        <Route path="/data/regex" element={<RegexTester />} />
+        <Route path="/data/encode" element={<EncodeTool />} />
+        <Route path="/data/number-base" element={<NumberBase />} />
+        <Route path="/data/lorem" element={<LoremIpsum />} />
         <Route path="*" element={<ToolGrid />} />
       </Routes>
     </BrowserRouter>

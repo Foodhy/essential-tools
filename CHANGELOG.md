@@ -7,6 +7,18 @@ releases while pre-1.0.
 ## [Unreleased]
 
 ### Added
+- **15 more tools (4 packs).**
+  - PDF: Watermark PDF (diagonal text), Add Page Numbers, Organize PDF
+    (delete/reorder pages via thumbnail grid).
+  - Image: Crop (drag-to-select box), Watermark Image (center/tile/corner),
+    EXIF Viewer & Cleaner (pure-JS EXIF parser incl. GPS, strip metadata by
+    re-encode).
+  - Audio/Video: Convert Audio (mp3/wav/m4a/ogg/flac), Trim Audio, Compress
+    Video (H.264 + scale), Extract Frames (PNGs → ZIP).
+  - Data: JWT Decoder, Regex Tester (live highlight), URL & HTML Encode,
+    Number Base Converter, Lorem Ipsum Generator.
+  - Worker additions: image `crop`/`watermark`, pdf `watermark`/
+    `addPageNumbers`/`reorderPages`; the trim timeline now also handles audio.
 - **8 new tools.** PDF: Rotate PDF (90/180/270°, all pages). Image: Rotate /
   Flip Image (90° steps + mirror, live preview, transparency-preserving). Data:
   Password Generator (crypto RNG, bias-free), CSV ↔ JSON (quoted-field aware,

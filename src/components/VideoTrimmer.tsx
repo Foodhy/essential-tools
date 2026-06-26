@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { formatDuration } from '../lib/media'
+import { fileKind, formatDuration } from '../lib/media'
 
 interface VideoTrimmerProps {
   file: File
@@ -16,7 +16,7 @@ interface VideoTrimmerProps {
  * loads we default the range to the whole clip.
  */
 export default function VideoTrimmer({ file, start, end, onChange }: VideoTrimmerProps) {
-  const videoRef = useRef<HTMLVideoElement>(null)
+  const videoRef = useRef<HTMLMediaElement>(null)
   const [url, setUrl] = useState('')
   const [duration, setDuration] = useState(0)
   const [playhead, setPlayhead] = useState(0)
@@ -35,21 +35,36 @@ export default function VideoTrimmer({ file, start, end, onChange }: VideoTrimme
   const clip = Math.max(0, end - start)
   const pct = (t: number) => (duration ? (t / duration) * 100 : 0)
 
+  const isAudio = fileKind(file) === 'audio'
+  const onMeta = (e: { currentTarget: HTMLMediaElement }) => {
+    const d = e.currentTarget.duration
+    setDuration(d)
+    if (end <= 0) onChange(0, d)
+  }
+  const onTime = (e: { currentTarget: HTMLMediaElement }) => setPlayhead(e.currentTarget.currentTime)
+
   return (
     <div className="space-y-4">
       <div className="overflow-hidden rounded-lg border border-white/10 bg-black/40">
-        <video
-          ref={videoRef}
-          src={url}
-          controls
-          onLoadedMetadata={(e) => {
-            const d = e.currentTarget.duration
-            setDuration(d)
-            if (end <= 0) onChange(0, d)
-          }}
-          onTimeUpdate={(e) => setPlayhead(e.currentTarget.currentTime)}
-          className="mx-auto block max-h-72 w-auto"
-        />
+        {isAudio ? (
+          <audio
+            ref={videoRef as React.RefObject<HTMLAudioElement>}
+            src={url}
+            controls
+            onLoadedMetadata={onMeta}
+            onTimeUpdate={onTime}
+            className="w-full p-3"
+          />
+        ) : (
+          <video
+            ref={videoRef as React.RefObject<HTMLVideoElement>}
+            src={url}
+            controls
+            onLoadedMetadata={onMeta}
+            onTimeUpdate={onTime}
+            className="mx-auto block max-h-72 w-auto"
+          />
+        )}
       </div>
 
       {duration > 0 && (
