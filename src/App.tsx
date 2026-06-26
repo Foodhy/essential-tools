@@ -45,6 +45,9 @@ import LoremIpsum from './tools/lorem/LoremIpsum'
 import PdfCompress from './tools/pdf-compress/PdfCompress'
 import QrRead from './tools/qr-read/QrRead'
 import MarkdownTool from './tools/markdown/MarkdownTool'
+import WifiQr from './tools/wifi-qr/WifiQr'
+import ColorPalette from './tools/color-palette/ColorPalette'
+import BatchConvert from './tools/batch-convert/BatchConvert'
 
 export default function App() {
   return (
@@ -96,6 +99,9 @@ export default function App() {
         <Route path="/pdf/compress" element={<PdfCompress />} />
         <Route path="/data/qr-read" element={<QrRead />} />
         <Route path="/data/markdown" element={<MarkdownTool />} />
+        <Route path="/data/wifi-qr" element={<WifiQr />} />
+        <Route path="/image/palette" element={<ColorPalette />} />
+        <Route path="/image/batch-convert" element={<BatchConvert />} />
         <Route path="*" element={<ToolGrid />} />
       </Routes>
     </BrowserRouter>

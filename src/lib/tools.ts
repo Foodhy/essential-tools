@@ -418,6 +418,33 @@ export const TOOLS: ToolMeta[] = [
     path: '/data/markdown',
     ready: true,
   },
+  {
+    id: 'wifi-qr',
+    name: 'WiFi QR Code',
+    description: 'Make a QR that joins a WiFi network when scanned.',
+    category: 'Data',
+    icon: '📶',
+    path: '/data/wifi-qr',
+    ready: true,
+  },
+  {
+    id: 'color-palette',
+    name: 'Color Palette',
+    description: 'Extract the dominant colors from an image.',
+    category: 'Image',
+    icon: '🎨',
+    path: '/image/palette',
+    ready: true,
+  },
+  {
+    id: 'batch-convert',
+    name: 'Batch Convert Images',
+    description: 'Convert many images at once (ZIP).',
+    category: 'Image',
+    icon: '🗃️',
+    path: '/image/batch-convert',
+    ready: true,
+  },
 ]
 
 export const CATEGORIES: ToolCategory[] = ['PDF', 'Image', 'Audio/Video', 'Data']

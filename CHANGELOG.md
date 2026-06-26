@@ -7,6 +7,12 @@ releases while pre-1.0.
 ## [Unreleased]
 
 ### Added
+- **WiFi QR Code** — generate a QR that joins a WiFi network when scanned
+  (WPA/WEP/open, hidden networks), with spec-correct escaping.
+- **Color Palette** — extract the dominant colors from an image (RGB bucketing),
+  click a swatch to copy its hex.
+- **Batch Convert Images** — convert many images at once to one format;
+  multiple files download as a ZIP.
 - **Compress PDF** (the last roadmap placeholder is now live) — re-renders each
   page as a JPEG at a chosen quality/scale and rebuilds the PDF; best for
   scanned/image-heavy files. Shows the before→after size and % saved.
