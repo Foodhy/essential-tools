@@ -48,6 +48,9 @@ import MarkdownTool from './tools/markdown/MarkdownTool'
 import WifiQr from './tools/wifi-qr/WifiQr'
 import ColorPalette from './tools/color-palette/ColorPalette'
 import BatchConvert from './tools/batch-convert/BatchConvert'
+import PdfToWord from './tools/pdf-to-word/PdfToWord'
+import PdfToText from './tools/pdf-to-text/PdfToText'
+import WordView from './tools/word-view/WordView'
 
 export default function App() {
   return (
@@ -102,6 +105,9 @@ export default function App() {
         <Route path="/data/wifi-qr" element={<WifiQr />} />
         <Route path="/image/palette" element={<ColorPalette />} />
         <Route path="/image/batch-convert" element={<BatchConvert />} />
+        <Route path="/pdf/to-word" element={<PdfToWord />} />
+        <Route path="/pdf/to-text" element={<PdfToText />} />
+        <Route path="/pdf/word-view" element={<WordView />} />
         <Route path="*" element={<ToolGrid />} />
       </Routes>
     </BrowserRouter>

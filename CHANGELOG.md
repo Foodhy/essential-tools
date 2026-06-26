@@ -7,6 +7,12 @@ releases while pre-1.0.
 ## [Unreleased]
 
 ### Added
+- **PDF → Word** — extract a text PDF's content and rebuild it as an editable
+  `.docx` (text reflow; layouts/images not preserved; scanned PDFs need OCR).
+- **PDF → Text** — pull selectable text out of a PDF to `.txt`, with copy.
+- **Word Viewer** — open a `.docx`, read it (preview) or export it as HTML
+  (`mammoth`).
+- Shared `lib/pdfText.ts` — pdf.js text extraction grouped into pages/lines.
 - **WiFi QR Code** — generate a QR that joins a WiFi network when scanned
   (WPA/WEP/open, hidden networks), with spec-correct escaping.
 - **Color Palette** — extract the dominant colors from an image (RGB bucketing),
