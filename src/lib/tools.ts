@@ -166,6 +166,24 @@ export const TOOLS: ToolMeta[] = [
     path: '/image/ocr',
     ready: true,
   },
+  {
+    id: 'bg-remove',
+    name: 'Remove Background',
+    description: 'AI-erase the background to a transparent PNG.',
+    category: 'Image',
+    icon: '🪄',
+    path: '/image/bg-remove',
+    ready: true,
+  },
+  {
+    id: 'image-upscale',
+    name: 'Enlarge Image',
+    description: 'Increase image size with quality resampling.',
+    category: 'Image',
+    icon: '🔍',
+    path: '/image/upscale',
+    ready: true,
+  },
   // --- Roadmap placeholders (disabled) ---
   {
     id: 'pdf-compress',
@@ -174,15 +192,6 @@ export const TOOLS: ToolMeta[] = [
     category: 'PDF',
     icon: '🗜️',
     path: '/pdf/compress',
-    ready: false,
-  },
-  {
-    id: 'bg-remove',
-    name: 'Remove Background',
-    description: 'Erase image background automatically. (Coming soon)',
-    category: 'Image',
-    icon: '🪄',
-    path: '/image/bg-remove',
     ready: false,
   },
 ]

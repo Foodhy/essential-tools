@@ -7,6 +7,8 @@ import ImagesToPdf from './tools/images-to-pdf/ImagesToPdf'
 import ImageConvert from './tools/image-convert/ImageConvert'
 import ImageResize from './tools/image-resize/ImageResize'
 import OcrTool from './tools/ocr/OcrTool'
+import BgRemove from './tools/bg-remove/BgRemove'
+import ImageUpscale from './tools/image-upscale/ImageUpscale'
 import QrGenerate from './tools/qr-generate/QrGenerate'
 import HashTool from './tools/hash/HashTool'
 import Base64Tool from './tools/base64/Base64Tool'
@@ -30,6 +32,8 @@ export default function App() {
         <Route path="/image/convert" element={<ImageConvert />} />
         <Route path="/image/resize" element={<ImageResize />} />
         <Route path="/image/ocr" element={<OcrTool />} />
+        <Route path="/image/bg-remove" element={<BgRemove />} />
+        <Route path="/image/upscale" element={<ImageUpscale />} />
         <Route path="/data/qr" element={<QrGenerate />} />
         <Route path="/data/hash" element={<HashTool />} />
         <Route path="/data/base64" element={<Base64Tool />} />

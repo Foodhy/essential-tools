@@ -60,6 +60,37 @@ const api = {
     return { blob, width, height, size: blob.size }
   },
 
+  async upscale(file: File, factor: number, format: ImageFormat): Promise<ImageResult> {
+    const bitmap = await decode(file)
+    const w = Math.round(bitmap.width * factor)
+    const h = Math.round(bitmap.height * factor)
+    // Step-double for smoother enlargement, then high-quality final draw.
+    let srcW = bitmap.width
+    let srcH = bitmap.height
+    let canvas = new OffscreenCanvas(srcW, srcH)
+    let ctx = canvas.getContext('2d')!
+    ctx.drawImage(bitmap, 0, 0)
+    bitmap.close()
+    while (srcW * 2 < w) {
+      const next = new OffscreenCanvas(srcW * 2, srcH * 2)
+      const nctx = next.getContext('2d')!
+      nctx.imageSmoothingEnabled = true
+      nctx.imageSmoothingQuality = 'high'
+      nctx.drawImage(canvas, 0, 0, srcW * 2, srcH * 2)
+      canvas = next
+      ctx = nctx
+      srcW *= 2
+      srcH *= 2
+    }
+    const final = new OffscreenCanvas(w, h)
+    const fctx = final.getContext('2d')!
+    fctx.imageSmoothingEnabled = true
+    fctx.imageSmoothingQuality = 'high'
+    fctx.drawImage(canvas, 0, 0, w, h)
+    const blob = await final.convertToBlob({ type: MIME[format], quality: 0.92 })
+    return { blob, width: w, height: h, size: blob.size }
+  },
+
   async resize(file: File, opts: ResizeOptions): Promise<ImageResult> {
     const compressed = await imageCompression(file, {
       maxWidthOrHeight: opts.maxWidthOrHeight,

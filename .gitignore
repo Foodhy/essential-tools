@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Large offline model/engine assets — fetched via `npm run fetch-models`
+/public/ffmpeg/
+/public/tesseract/
+/public/imgly/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

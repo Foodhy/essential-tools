@@ -10,9 +10,24 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
       workbox: {
-        // WASM models/binaries can be large; raise precache limit.
-        maximumFileSizeToCacheInBytes: 40 * 1024 * 1024,
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,wasm,woff2,gz}'],
+        // Precache the light app shell only. Heavy model/engine assets under
+        // /ffmpeg, /tesseract, /imgly are runtime-cached (CacheFirst) so they
+        // download on first use and then work offline — keeping install small.
+        globPatterns: ['**/*.{js,css,html,svg,ico,woff2,png}'],
+        globIgnores: ['**/ffmpeg/**', '**/tesseract/**', '**/imgly/**'],
+        navigateFallbackDenylist: [/^\/(ffmpeg|tesseract|imgly)\//],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => /\/(ffmpeg|tesseract|imgly)\//.test(url.pathname),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'ml-assets',
+              cacheableResponse: { statuses: [0, 200] },
+              expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              rangeRequests: true,
+            },
+          },
+        ],
       },
       manifest: {
         name: 'Offline Toolbox',

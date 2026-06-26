@@ -1,32 +1,49 @@
-# React + TypeScript + Vite
+# 🧰 Offline Toolbox
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A free, **fully offline** utility app — PDF tools, file/format conversion, audio
+extraction, image tools (background removal, enlarge, OCR), and data utilities.
+Everything runs **100% in your browser**. No upload, no server, no internet
+needed. Files never leave your device.
 
-Currently, two official plugins are available:
+Installable as a PWA on macOS, Windows, and Linux.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tools
 
-## React Compiler
+**PDF** — Merge · Split / extract pages · PDF → images (ZIP) · Images → PDF
+**Image** — Convert (PNG/JPG/WebP) · Resize / compress · Enlarge (quality
+resampling) · Remove background (AI) · Image → text (OCR)
+**Audio / Video** — Extract audio · Convert video · Trim · Video → GIF
+**Data** — Hash & verify · Base64 · JSON formatter · Text case · UUID · QR code
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Quick start
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run fetch-models   # one-time: downloads the offline engines/models
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Then open the local URL. To test the production PWA + offline behaviour:
+
+```bash
+npm run build && npm run preview
+```
+
+## How it works
+
+- **Vite + React + TypeScript + Tailwind**, single-page app.
+- Heavy work runs in **Web Workers** (Comlink) so the UI stays responsive.
+- **PDF**: `pdf-lib` (edit) + `pdf.js` (render). **Audio/Video**: `ffmpeg.wasm`
+  (single-thread, no special headers). **OCR**: `tesseract.js`. **Background
+  removal**: `@imgly/background-removal` (ONNX). **Hashing**: Web Crypto.
+- **Offline**: a service worker (`vite-plugin-pwa`) precaches the small app
+  shell. The large engine/model assets (ffmpeg core, tesseract, the bg-removal
+  model) are served from the app's own origin — **never a CDN** — and
+  runtime-cached on first use, after which every tool works offline.
+
+### Models
+
+The large binaries are **not committed to git**. `npm run fetch-models` copies
+the engine files out of `node_modules` and downloads the OCR language data and
+the background-removal model into `public/` (git-ignored). Run it once after
+cloning, and again only if you bump those dependencies.
