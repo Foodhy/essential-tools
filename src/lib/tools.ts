@@ -157,6 +157,15 @@ export const TOOLS: ToolMeta[] = [
     path: '/av/to-gif',
     ready: true,
   },
+  {
+    id: 'ocr',
+    name: 'Image to Text (OCR)',
+    description: 'Extract text from images/scans. Offline, English.',
+    category: 'Image',
+    icon: '🔎',
+    path: '/image/ocr',
+    ready: true,
+  },
   // --- Roadmap placeholders (disabled) ---
   {
     id: 'pdf-compress',

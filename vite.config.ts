@@ -12,7 +12,7 @@ export default defineConfig({
       workbox: {
         // WASM models/binaries can be large; raise precache limit.
         maximumFileSizeToCacheInBytes: 40 * 1024 * 1024,
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,wasm,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,wasm,woff2,gz}'],
       },
       manifest: {
         name: 'Offline Toolbox',
