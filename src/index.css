@@ -50,3 +50,18 @@ body {
 .trim-handle::-moz-range-track {
   background: transparent;
 }
+
+/* Markdown preview — restore basic element styling Tailwind's reset removes. */
+.markdown-preview h1 { font-size: 1.5rem; font-weight: 700; margin: 0.6em 0 0.3em; }
+.markdown-preview h2 { font-size: 1.25rem; font-weight: 700; margin: 0.6em 0 0.3em; }
+.markdown-preview h3 { font-size: 1.1rem; font-weight: 600; margin: 0.6em 0 0.3em; }
+.markdown-preview p { margin: 0.5em 0; }
+.markdown-preview ul { list-style: disc; padding-left: 1.5em; margin: 0.5em 0; }
+.markdown-preview ol { list-style: decimal; padding-left: 1.5em; margin: 0.5em 0; }
+.markdown-preview a { color: #a78bfa; text-decoration: underline; }
+.markdown-preview code { background: rgba(255,255,255,0.1); padding: 0.1em 0.3em; border-radius: 4px; font-family: ui-monospace, monospace; font-size: 0.9em; }
+.markdown-preview pre { background: rgba(0,0,0,0.4); padding: 0.75em; border-radius: 8px; overflow: auto; margin: 0.5em 0; }
+.markdown-preview pre code { background: none; padding: 0; }
+.markdown-preview blockquote { border-left: 3px solid #a78bfa; padding-left: 1em; color: #9ca3af; margin: 0.5em 0; }
+.markdown-preview table { border-collapse: collapse; margin: 0.5em 0; }
+.markdown-preview th, .markdown-preview td { border: 1px solid rgba(255,255,255,0.15); padding: 0.3em 0.6em; }

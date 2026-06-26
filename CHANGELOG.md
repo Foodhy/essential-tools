@@ -7,6 +7,12 @@ releases while pre-1.0.
 ## [Unreleased]
 
 ### Added
+- **Compress PDF** (the last roadmap placeholder is now live) — re-renders each
+  page as a JPEG at a chosen quality/scale and rebuilds the PDF; best for
+  scanned/image-heavy files. Shows the before→after size and % saved.
+- **QR Code Reader** — decode a QR from any image, fully offline (`jsqr`).
+- **Markdown → HTML** — live preview + HTML view, copy and download `.html`
+  (`marked`).
 - **15 more tools (4 packs).**
   - PDF: Watermark PDF (diagonal text), Add Page Numbers, Organize PDF
     (delete/reorder pages via thumbnail grid).

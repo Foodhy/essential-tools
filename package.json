@@ -18,6 +18,8 @@
     "browser-image-compression": "^2.0.2",
     "comlink": "^4.4.2",
     "fflate": "^0.8.3",
+    "jsqr": "^1.4.0",
+    "marked": "^18.0.5",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^4.10.38",
     "qrcode": "^1.5.4",

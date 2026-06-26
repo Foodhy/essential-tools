@@ -42,6 +42,9 @@ import RegexTester from './tools/regex/RegexTester'
 import EncodeTool from './tools/encode/EncodeTool'
 import NumberBase from './tools/number-base/NumberBase'
 import LoremIpsum from './tools/lorem/LoremIpsum'
+import PdfCompress from './tools/pdf-compress/PdfCompress'
+import QrRead from './tools/qr-read/QrRead'
+import MarkdownTool from './tools/markdown/MarkdownTool'
 
 export default function App() {
   return (
@@ -90,6 +93,9 @@ export default function App() {
         <Route path="/data/encode" element={<EncodeTool />} />
         <Route path="/data/number-base" element={<NumberBase />} />
         <Route path="/data/lorem" element={<LoremIpsum />} />
+        <Route path="/pdf/compress" element={<PdfCompress />} />
+        <Route path="/data/qr-read" element={<QrRead />} />
+        <Route path="/data/markdown" element={<MarkdownTool />} />
         <Route path="*" element={<ToolGrid />} />
       </Routes>
     </BrowserRouter>

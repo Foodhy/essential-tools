@@ -391,15 +391,32 @@ export const TOOLS: ToolMeta[] = [
     path: '/data/lorem',
     ready: true,
   },
-  // --- Roadmap placeholders (disabled) ---
   {
     id: 'pdf-compress',
     name: 'Compress PDF',
-    description: 'Reduce PDF file size. (Coming soon)',
+    description: 'Shrink a PDF by re-rendering pages as compressed images.',
     category: 'PDF',
     icon: '🗜️',
     path: '/pdf/compress',
-    ready: false,
+    ready: true,
+  },
+  {
+    id: 'qr-read',
+    name: 'QR Code Reader',
+    description: 'Decode a QR code from an image.',
+    category: 'Data',
+    icon: '📷',
+    path: '/data/qr-read',
+    ready: true,
+  },
+  {
+    id: 'markdown',
+    name: 'Markdown → HTML',
+    description: 'Convert Markdown to HTML with live preview.',
+    category: 'Data',
+    icon: '📄',
+    path: '/data/markdown',
+    ready: true,
   },
 ]
 
