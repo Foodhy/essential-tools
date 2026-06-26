@@ -1,5 +1,5 @@
 import * as Comlink from 'comlink'
-import { PDFDocument } from 'pdf-lib'
+import { PDFDocument, degrees } from 'pdf-lib'
 
 export interface PdfApi {
   /** Merge an ordered list of PDF buffers into one. */
@@ -10,6 +10,8 @@ export interface PdfApi {
   extractPages(file: ArrayBuffer, pages: number[]): Promise<Uint8Array>
   /** Build a PDF from images (one image per page, page sized to the image). */
   imagesToPdf(images: { bytes: ArrayBuffer; type: string }[]): Promise<Uint8Array>
+  /** Rotate every page of a PDF by a multiple of 90 degrees. */
+  rotatePages(file: ArrayBuffer, delta: number): Promise<Uint8Array>
 }
 
 const api: PdfApi = {
@@ -52,6 +54,15 @@ const api: PdfApi = {
       page.drawImage(embedded, { x: 0, y: 0, width: embedded.width, height: embedded.height })
     }
     return out.save()
+  },
+
+  async rotatePages(file, delta) {
+    const doc = await PDFDocument.load(file)
+    for (const page of doc.getPages()) {
+      const current = page.getRotation().angle
+      page.setRotation(degrees((current + delta) % 360))
+    }
+    return doc.save()
   },
 }
 

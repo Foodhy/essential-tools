@@ -19,6 +19,14 @@ import ExtractAudio from './tools/extract-audio/ExtractAudio'
 import AvConvert from './tools/av-convert/AvConvert'
 import VideoTrim from './tools/video-trim/VideoTrim'
 import VideoToGif from './tools/video-to-gif/VideoToGif'
+import ImageRotate from './tools/image-rotate/ImageRotate'
+import PdfRotate from './tools/pdf-rotate/PdfRotate'
+import PasswordTool from './tools/password/PasswordTool'
+import CsvJson from './tools/csv-json/CsvJson'
+import TextDiff from './tools/text-diff/TextDiff'
+import ColorTool from './tools/color/ColorTool'
+import WordCount from './tools/word-count/WordCount'
+import Timestamp from './tools/timestamp/Timestamp'
 
 export default function App() {
   return (
@@ -44,6 +52,14 @@ export default function App() {
         <Route path="/av/convert" element={<AvConvert />} />
         <Route path="/av/trim" element={<VideoTrim />} />
         <Route path="/av/to-gif" element={<VideoToGif />} />
+        <Route path="/image/rotate" element={<ImageRotate />} />
+        <Route path="/pdf/rotate" element={<PdfRotate />} />
+        <Route path="/data/password" element={<PasswordTool />} />
+        <Route path="/data/csv-json" element={<CsvJson />} />
+        <Route path="/data/diff" element={<TextDiff />} />
+        <Route path="/data/color" element={<ColorTool />} />
+        <Route path="/data/word-count" element={<WordCount />} />
+        <Route path="/data/timestamp" element={<Timestamp />} />
         <Route path="*" element={<ToolGrid />} />
       </Routes>
     </BrowserRouter>

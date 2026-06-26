@@ -7,6 +7,12 @@ releases while pre-1.0.
 ## [Unreleased]
 
 ### Added
+- **8 new tools.** PDF: Rotate PDF (90/180/270°, all pages). Image: Rotate /
+  Flip Image (90° steps + mirror, live preview, transparency-preserving). Data:
+  Password Generator (crypto RNG, bias-free), CSV ↔ JSON (quoted-field aware,
+  both directions), Text Diff (line-based LCS), Color Converter (HEX/RGB/HSL +
+  picker), Word & Character Counter (live, with reading time), Timestamp
+  Converter (Unix epoch ↔ human dates).
 - **File previews** before processing: every tool now shows what it's about to
   work on. Images render inline with pixel dimensions, video/audio get a player
   with duration, PDFs show a rendered first-page thumbnail with page count

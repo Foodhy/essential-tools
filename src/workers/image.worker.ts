@@ -91,6 +91,30 @@ const api = {
     return { blob, width: w, height: h, size: blob.size }
   },
 
+  async rotate(
+    file: File,
+    opts: { degrees: number; flipH: boolean; flipV: boolean; format: ImageFormat; quality: number },
+  ): Promise<ImageResult> {
+    const bitmap = await decode(file)
+    const rad = (opts.degrees * Math.PI) / 180
+    const swap = opts.degrees === 90 || opts.degrees === 270
+    const w = swap ? bitmap.height : bitmap.width
+    const h = swap ? bitmap.width : bitmap.height
+    const canvas = new OffscreenCanvas(w, h)
+    const ctx = canvas.getContext('2d')!
+    if (opts.format === 'jpeg') {
+      ctx.fillStyle = '#ffffff'
+      ctx.fillRect(0, 0, w, h)
+    }
+    ctx.translate(w / 2, h / 2)
+    ctx.rotate(rad)
+    ctx.scale(opts.flipH ? -1 : 1, opts.flipV ? -1 : 1)
+    ctx.drawImage(bitmap, -bitmap.width / 2, -bitmap.height / 2)
+    bitmap.close()
+    const blob = await canvas.convertToBlob({ type: MIME[opts.format], quality: opts.quality })
+    return { blob, width: w, height: h, size: blob.size }
+  },
+
   async resize(file: File, opts: ResizeOptions): Promise<ImageResult> {
     const compressed = await imageCompression(file, {
       maxWidthOrHeight: opts.maxWidthOrHeight,
