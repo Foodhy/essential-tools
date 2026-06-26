@@ -7,6 +7,11 @@ import ImagesToPdf from './tools/images-to-pdf/ImagesToPdf'
 import ImageConvert from './tools/image-convert/ImageConvert'
 import ImageResize from './tools/image-resize/ImageResize'
 import QrGenerate from './tools/qr-generate/QrGenerate'
+import HashTool from './tools/hash/HashTool'
+import Base64Tool from './tools/base64/Base64Tool'
+import JsonFormat from './tools/json-format/JsonFormat'
+import TextCase from './tools/text-case/TextCase'
+import UuidTool from './tools/uuid/UuidTool'
 import ExtractAudio from './tools/extract-audio/ExtractAudio'
 import AvConvert from './tools/av-convert/AvConvert'
 import VideoTrim from './tools/video-trim/VideoTrim'
@@ -24,6 +29,11 @@ export default function App() {
         <Route path="/image/convert" element={<ImageConvert />} />
         <Route path="/image/resize" element={<ImageResize />} />
         <Route path="/data/qr" element={<QrGenerate />} />
+        <Route path="/data/hash" element={<HashTool />} />
+        <Route path="/data/base64" element={<Base64Tool />} />
+        <Route path="/data/json" element={<JsonFormat />} />
+        <Route path="/data/text-case" element={<TextCase />} />
+        <Route path="/data/uuid" element={<UuidTool />} />
         <Route path="/av/extract-audio" element={<ExtractAudio />} />
         <Route path="/av/convert" element={<AvConvert />} />
         <Route path="/av/trim" element={<VideoTrim />} />
