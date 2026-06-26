@@ -7,6 +7,11 @@ releases while pre-1.0.
 ## [Unreleased]
 
 ### Added
+- **Spreadsheet Viewer** — open `.xlsx/.xls/.csv/.ods`, browse sheets in a
+  table, export any sheet to CSV or JSON (`xlsx`/SheetJS).
+- **HTML → Markdown** — convert HTML into clean Markdown (`turndown`).
+- **Image → ASCII Art** — render an image as text-character art, adjustable
+  width + invert, copy/download `.txt`.
 - **PDF → Word** — extract a text PDF's content and rebuild it as an editable
   `.docx` (text reflow; layouts/images not preserved; scanned PDFs need OCR).
 - **PDF → Text** — pull selectable text out of a PDF to `.txt`, with copy.

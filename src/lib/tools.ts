@@ -472,6 +472,33 @@ export const TOOLS: ToolMeta[] = [
     path: '/image/batch-convert',
     ready: true,
   },
+  {
+    id: 'ascii-art',
+    name: 'Image → ASCII Art',
+    description: 'Turn an image into text-character art.',
+    category: 'Image',
+    icon: '🔡',
+    path: '/image/ascii',
+    ready: true,
+  },
+  {
+    id: 'spreadsheet',
+    name: 'Spreadsheet Viewer',
+    description: 'Open Excel/CSV and export a sheet to CSV/JSON.',
+    category: 'Data',
+    icon: '📊',
+    path: '/data/spreadsheet',
+    ready: true,
+  },
+  {
+    id: 'html-markdown',
+    name: 'HTML → Markdown',
+    description: 'Convert HTML into clean Markdown.',
+    category: 'Data',
+    icon: '📑',
+    path: '/data/html-markdown',
+    ready: true,
+  },
 ]
 
 export const CATEGORIES: ToolCategory[] = ['PDF', 'Image', 'Audio/Video', 'Data']

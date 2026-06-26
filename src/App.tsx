@@ -51,6 +51,9 @@ import BatchConvert from './tools/batch-convert/BatchConvert'
 import PdfToWord from './tools/pdf-to-word/PdfToWord'
 import PdfToText from './tools/pdf-to-text/PdfToText'
 import WordView from './tools/word-view/WordView'
+import AsciiArt from './tools/ascii-art/AsciiArt'
+import SpreadsheetView from './tools/spreadsheet/SpreadsheetView'
+import HtmlMarkdown from './tools/html-markdown/HtmlMarkdown'
 
 export default function App() {
   return (
@@ -108,6 +111,9 @@ export default function App() {
         <Route path="/pdf/to-word" element={<PdfToWord />} />
         <Route path="/pdf/to-text" element={<PdfToText />} />
         <Route path="/pdf/word-view" element={<WordView />} />
+        <Route path="/image/ascii" element={<AsciiArt />} />
+        <Route path="/data/spreadsheet" element={<SpreadsheetView />} />
+        <Route path="/data/html-markdown" element={<HtmlMarkdown />} />
         <Route path="*" element={<ToolGrid />} />
       </Routes>
     </BrowserRouter>
