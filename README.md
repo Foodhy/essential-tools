@@ -1,5 +1,7 @@
 # 🧰 Offline Toolbox
 
+![Offline Toolbox — PDF, image, audio & data tools that run 100% in your browser](./assets/hero.png)
+
 A free, **fully offline** utility app — PDF tools, file/format conversion, audio
 extraction, image tools (background removal, enlarge, OCR), and data utilities.
 Everything runs **100% in your browser**. No upload, no server, no internet

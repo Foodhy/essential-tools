@@ -1,0 +1,51 @@
+# Changelog
+
+All notable changes to this project are documented here. Format based on
+[Keep a Changelog](https://keepachangelog.com/); this project uses date-based
+releases while pre-1.0.
+
+## [Unreleased]
+
+### Added
+- Hero banner (`assets/hero.png`) built from real screenshots of the app UI,
+  embedded at the top of the README.
+
+## [0.3.0] — 2026-06-26 — Phase 3 (advanced + offline ML)
+
+### Added
+- **Data/utility tools** (pure-JS, zero network): Hash & Verify (Web Crypto
+  SHA-1/256/384/512 for text or file, with expected-hash integrity check),
+  Base64 encode/decode (unicode-safe), JSON formatter/validator/minifier,
+  text case converter, UUID v4 generator.
+- **OCR** — Image to Text via `tesseract.js` (English), engine + language model
+  self-hosted under `/tesseract`, fully offline.
+- **Remove Background** — `@imgly/background-removal` (ISNet quint8, ONNX),
+  model self-hosted under `/imgly`, no CDN at runtime.
+- **Enlarge Image** — stepwise high-quality canvas resampling (no model).
+- `npm run fetch-models` script + git-ignored model assets.
+
+### Changed
+- Service worker now precaches only the ~3 MB app shell; large engine/model
+  assets are runtime-cached (CacheFirst) on first use to keep installs small.
+
+## [0.2.0] — 2026-06-26 — Phase 2 (wasm engines)
+
+### Added
+- **Audio/Video** via `ffmpeg.wasm` (single-thread, core bundled locally):
+  Extract Audio (mp3/wav/m4a/ogg), Convert Video (mp4/webm), Trim (lossless
+  stream copy), Video → GIF.
+- **PDF ↔ Image**: PDF → Images (PNG, ZIP for multipage) via `pdf.js`;
+  Images → PDF via `pdf-lib` worker.
+
+### Fixed
+- `pdf.js` pinned to v4 with `?worker` import + `workerPort` (v6 render hung;
+  dev `?url` worker was served as `text/html`).
+
+## [0.1.0] — 2026-06-26 — Phase 1 (scaffold + first tools)
+
+### Added
+- Vite + React + TypeScript + Tailwind PWA scaffold; offline service worker
+  (`vite-plugin-pwa`); Web Worker + Comlink infrastructure.
+- Tools: Merge PDF, Split/Extract PDF, Convert Image, Resize/Compress Image,
+  QR Code Generator.
+- Home tool grid with category sections, search, and coming-soon cards.
