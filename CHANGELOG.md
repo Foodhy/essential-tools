@@ -6,6 +6,14 @@ releases while pre-1.0.
 
 ## [Unreleased]
 
+### Changed
+- **Redesigned home (gallery style).** Each tool is now a card with a
+  category-coloured gradient preview tile + glyph, a category badge, and hover
+  lift. Added a sticky search + category filter bar with per-category counts
+  (All / PDF / Image / Audio·Video / Data), a live result count, and an empty
+  state. Browsing everything stays grouped by category; filtering or searching
+  switches to a flat grid.
+
 ### Added
 - **Spreadsheet Viewer** — open `.xlsx/.xls/.csv/.ods`, browse sheets in a
   table, export any sheet to CSV or JSON (`xlsx`/SheetJS).
