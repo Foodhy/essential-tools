@@ -8,6 +8,8 @@ export interface PdfApi {
   pageCount(file: ArrayBuffer): Promise<number>
   /** Extract a set of 1-based page numbers into a new PDF (order preserved). */
   extractPages(file: ArrayBuffer, pages: number[]): Promise<Uint8Array>
+  /** Build a PDF from images (one image per page, page sized to the image). */
+  imagesToPdf(images: { bytes: ArrayBuffer; type: string }[]): Promise<Uint8Array>
 }
 
 const api: PdfApi = {
@@ -36,6 +38,19 @@ const api: PdfApi = {
     const out = await PDFDocument.create()
     const copied = await out.copyPages(src, indices)
     copied.forEach((p) => out.addPage(p))
+    return out.save()
+  },
+
+  async imagesToPdf(images) {
+    if (images.length === 0) throw new Error('No images provided')
+    const out = await PDFDocument.create()
+    for (const img of images) {
+      const embedded = img.type.includes('png')
+        ? await out.embedPng(img.bytes)
+        : await out.embedJpg(img.bytes)
+      const page = out.addPage([embedded.width, embedded.height])
+      page.drawImage(embedded, { x: 0, y: 0, width: embedded.width, height: embedded.height })
+    }
     return out.save()
   },
 }
