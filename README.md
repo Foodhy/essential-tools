@@ -2,20 +2,26 @@
 
 ![Offline Toolbox — PDF, image, audio & data tools that run 100% in your browser](./assets/hero.png)
 
-A free, **fully offline** utility app — PDF tools, file/format conversion, audio
-extraction, image tools (background removal, enlarge, OCR), and data utilities.
-Everything runs **100% in your browser**. No upload, no server, no internet
-needed. Files never leave your device.
+A free, **fully offline** utility app — **57 tools** for PDF, image, audio and
+data work. Everything runs **100% in your browser**. No upload, no server, no
+internet needed. Files never leave your device.
 
-Installable as a PWA on macOS, Windows, and Linux.
+Installable as a PWA on macOS, Windows, and Linux. Light & dark themes.
 
 ## Tools
 
-**PDF** — Merge · Split / extract pages · PDF → images (ZIP) · Images → PDF
-**Image** — Convert (PNG/JPG/WebP) · Resize / compress · Enlarge (quality
-resampling) · Remove background (AI) · Image → text (OCR)
-**Audio / Video** — Extract audio · Convert video · Trim · Video → GIF
-**Data** — Hash & verify · Base64 · JSON formatter · Text case · UUID · QR code
+**PDF** — Merge · Split / extract · PDF → images · Images → PDF · Rotate ·
+Watermark · Page numbers · Organize (delete/reorder) · Compress · PDF → Word ·
+PDF → Text · Word viewer
+**Image** — Convert · Resize / compress · Enlarge · Remove background (AI) ·
+OCR · Rotate / flip · Crop · Watermark · EXIF viewer/cleaner · Color palette ·
+Batch convert · ASCII art · Favicon set
+**Audio / Video** — Extract audio · Convert video · Trim · Video → GIF ·
+Convert audio · Trim audio · Compress video · Extract frames · Waveform
+**Data** — Hash & verify · Base64 · JSON · Text case · UUID · QR generate /
+read · WiFi QR · Password · CSV ↔ JSON · Text diff · Color · Word count ·
+Timestamp · JWT · Regex · URL/HTML encode · Number base · Lorem · Spreadsheet ·
+HTML → Markdown · Markdown → HTML · Barcode
 
 ## Quick start
 
