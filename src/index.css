@@ -112,3 +112,18 @@ body {
 
 /* Code/result text reads better a touch darker on light. */
 [data-theme='light'] .text-green-300 { color: #0f7a3d; }
+
+/* Theme switch: circular reveal via the View Transitions API.
+   Disable the default cross-fade; the new snapshot is clip-path-animated
+   (in ThemeToggle) to wipe over the old one from the click point. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 0;
+}
+::view-transition-new(root) {
+  z-index: 1;
+}
