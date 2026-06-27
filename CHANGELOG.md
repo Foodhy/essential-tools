@@ -19,6 +19,12 @@ releases while pre-1.0.
   switches to a flat grid.
 
 ### Added
+- **Barcode Generator** — 1D barcodes (CODE128/CODE39/EAN13/UPC/ITF14),
+  download PNG or SVG (`jsbarcode`).
+- **Favicon Generator** — one image → PNG sizes 16–512, a multi-size
+  `favicon.ico`, and an HTML snippet, all zipped.
+- **Audio Waveform** — decode audio (Web Audio) and render its waveform as a
+  downloadable PNG, with colour choice.
 - **Spreadsheet Viewer** — open `.xlsx/.xls/.csv/.ods`, browse sheets in a
   table, export any sheet to CSV or JSON (`xlsx`/SheetJS).
 - **HTML → Markdown** — convert HTML into clean Markdown (`turndown`).

@@ -54,6 +54,9 @@ import WordView from './tools/word-view/WordView'
 import AsciiArt from './tools/ascii-art/AsciiArt'
 import SpreadsheetView from './tools/spreadsheet/SpreadsheetView'
 import HtmlMarkdown from './tools/html-markdown/HtmlMarkdown'
+import Barcode from './tools/barcode/Barcode'
+import Favicon from './tools/favicon/Favicon'
+import Waveform from './tools/waveform/Waveform'
 
 export default function App() {
   return (
@@ -114,6 +117,9 @@ export default function App() {
         <Route path="/image/ascii" element={<AsciiArt />} />
         <Route path="/data/spreadsheet" element={<SpreadsheetView />} />
         <Route path="/data/html-markdown" element={<HtmlMarkdown />} />
+        <Route path="/data/barcode" element={<Barcode />} />
+        <Route path="/image/favicon" element={<Favicon />} />
+        <Route path="/av/waveform" element={<Waveform />} />
         <Route path="*" element={<ToolGrid />} />
       </Routes>
     </BrowserRouter>

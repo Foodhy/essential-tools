@@ -499,6 +499,33 @@ export const TOOLS: ToolMeta[] = [
     path: '/data/html-markdown',
     ready: true,
   },
+  {
+    id: 'barcode',
+    name: 'Barcode Generator',
+    description: 'Make 1D barcodes (CODE128, EAN, UPC…).',
+    category: 'Data',
+    icon: '📊',
+    path: '/data/barcode',
+    ready: true,
+  },
+  {
+    id: 'favicon',
+    name: 'Favicon Generator',
+    description: 'One image → full favicon set (PNG + .ico) ZIP.',
+    category: 'Image',
+    icon: '⭐',
+    path: '/image/favicon',
+    ready: true,
+  },
+  {
+    id: 'waveform',
+    name: 'Audio Waveform',
+    description: "Render an audio file's waveform as a PNG.",
+    category: 'Audio/Video',
+    icon: '〰️',
+    path: '/av/waveform',
+    ready: true,
+  },
 ]
 
 export const CATEGORIES: ToolCategory[] = ['PDF', 'Image', 'Audio/Video', 'Data']
