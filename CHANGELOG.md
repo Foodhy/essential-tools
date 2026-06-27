@@ -4,7 +4,7 @@ All notable changes to this project are documented here. Format based on
 [Keep a Changelog](https://keepachangelog.com/); this project uses date-based
 releases while pre-1.0.
 
-## [Unreleased]
+## [0.4.0] — 2026-06-26 — Phase 4 (more tools, gallery home, themes, docs)
 
 ### Changed
 - **Home: favorites, recents & keyboard.** Star any tool to pin it to a
