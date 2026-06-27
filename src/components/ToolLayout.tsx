@@ -1,5 +1,7 @@
-import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, type ReactNode } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { TOOLS } from '../lib/tools'
+import { recordRecent } from '../lib/prefs'
 
 interface ToolLayoutProps {
   title: string
@@ -9,6 +11,14 @@ interface ToolLayoutProps {
 }
 
 export default function ToolLayout({ title, icon, description, children }: ToolLayoutProps) {
+  const { pathname } = useLocation()
+
+  // Remember the tool the user just opened so the home can surface it as recent.
+  useEffect(() => {
+    const tool = TOOLS.find((t) => t.path === pathname)
+    if (tool) recordRecent(tool.id)
+  }, [pathname])
+
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
       <Link to="/" className="text-sm text-violet-400 hover:text-violet-300">

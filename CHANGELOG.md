@@ -7,6 +7,10 @@ releases while pre-1.0.
 ## [Unreleased]
 
 ### Changed
+- **Home: favorites, recents & keyboard.** Star any tool to pin it to a
+  Favorites row (saved in localStorage); a Recently used row surfaces the last
+  tools you opened (tracked in the shared tool layout, deduped against
+  favorites). Press `/` anywhere to focus search (hint shown in the box).
 - **Redesigned home (gallery style).** Each tool is now a card with a
   category-coloured gradient preview tile + glyph, a category badge, and hover
   lift. Added a sticky search + category filter bar with per-category counts
