@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { TOOLS } from '../lib/tools'
 import { recordRecent } from '../lib/prefs'
+import ThemeToggle from './ThemeToggle'
 
 interface ToolLayoutProps {
   title: string
@@ -21,11 +22,14 @@ export default function ToolLayout({ title, icon, description, children }: ToolL
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
-      <Link to="/" className="text-sm text-violet-400 hover:text-violet-300">
-        ← All tools
-      </Link>
+      <div className="flex items-center justify-between">
+        <Link to="/" className="text-sm text-violet-400 hover:text-violet-300">
+          ← All tools
+        </Link>
+        <ThemeToggle />
+      </div>
       <header className="mt-4 mb-6">
-        <h1 className="flex items-center gap-3 text-2xl font-semibold text-white">
+        <h1 className="flex items-center gap-3 text-2xl font-semibold text-gray-100">
           <span className="text-3xl">{icon}</span>
           {title}
         </h1>

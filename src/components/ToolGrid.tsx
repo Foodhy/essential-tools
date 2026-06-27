@@ -8,6 +8,7 @@ import {
   type ToolMeta,
 } from '../lib/tools'
 import { getFavorites, getRecents, toggleFavorite } from '../lib/prefs'
+import ThemeToggle from './ThemeToggle'
 
 /** Per-category visual identity: gradient for the preview tile + accent ring. */
 const CAT_STYLE: Record<ToolCategory, { grad: string; ring: string; dot: string }> = {
@@ -155,8 +156,11 @@ export default function ToolGrid() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-16">
-      <header className="pt-12 text-center">
-        <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+      <div className="flex justify-end pt-4">
+        <ThemeToggle />
+      </div>
+      <header className="pt-4 text-center">
+        <h1 className="text-4xl font-bold tracking-tight text-gray-100 sm:text-5xl">
           🧰 Offline Toolbox
         </h1>
         <p className="mx-auto mt-3 max-w-xl text-gray-400">

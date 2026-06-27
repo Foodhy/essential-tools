@@ -65,3 +65,50 @@ body {
 .markdown-preview blockquote { border-left: 3px solid #a78bfa; padding-left: 1em; color: #9ca3af; margin: 0.5em 0; }
 .markdown-preview table { border-collapse: collapse; margin: 0.5em 0; }
 .markdown-preview th, .markdown-preview td { border: 1px solid rgba(255,255,255,0.15); padding: 0.3em 0.6em; }
+
+/* ============ Light theme ============
+   Toggled via [data-theme=light] on <html>. The app's components use a fixed
+   dark palette (white/black alpha surfaces + gray text); these overrides remap
+   those same utilities for a light background so no component markup changes. */
+[data-theme='light'] body {
+  background: #f5f6fa;
+  color: #1a1a22;
+}
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+/* Surfaces (white-alpha) → subtle dark-alpha on light bg. */
+[data-theme='light'] .bg-white\/5 { background-color: rgba(0, 0, 0, 0.04); }
+[data-theme='light'] .bg-white\/10 { background-color: rgba(0, 0, 0, 0.06); }
+[data-theme='light'] .bg-white\/20 { background-color: rgba(0, 0, 0, 0.1); }
+[data-theme='light'] .bg-white\/\[0\.02\] { background-color: rgba(0, 0, 0, 0.02); }
+[data-theme='light'] .bg-white\/\[0\.03\] { background-color: rgba(0, 0, 0, 0.03); }
+[data-theme='light'] .bg-white\/\[0\.05\] { background-color: rgba(0, 0, 0, 0.05); }
+
+/* Dark panels (black-alpha previews/results) → light gray surfaces. */
+[data-theme='light'] .bg-black\/30 { background-color: rgba(0, 0, 0, 0.05); }
+[data-theme='light'] .bg-black\/40 { background-color: rgba(0, 0, 0, 0.06); }
+[data-theme='light'] .bg-black\/50 { background-color: rgba(0, 0, 0, 0.08); }
+[data-theme='light'] .bg-black\/60 { background-color: rgba(0, 0, 0, 0.1); }
+
+/* Borders. */
+[data-theme='light'] .border-white\/10 { border-color: rgba(0, 0, 0, 0.1); }
+[data-theme='light'] .border-white\/15 { border-color: rgba(0, 0, 0, 0.14); }
+[data-theme='light'] .border-white\/20 { border-color: rgba(0, 0, 0, 0.2); }
+[data-theme='light'] .border-white\/25 { border-color: rgba(0, 0, 0, 0.25); }
+[data-theme='light'] .border-white\/30 { border-color: rgba(0, 0, 0, 0.3); }
+
+/* Text greys flip darker. */
+[data-theme='light'] .text-gray-100 { color: #1a1a22; }
+[data-theme='light'] .text-gray-200 { color: #23232c; }
+[data-theme='light'] .text-gray-300 { color: #3a3a44; }
+[data-theme='light'] .text-gray-400 { color: #555560; }
+[data-theme='light'] .text-gray-500 { color: #6b6b76; }
+[data-theme='light'] .text-gray-600 { color: #8a8a94; }
+
+/* Sticky home bar backdrop. */
+[data-theme='light'] .bg-\[\#0a0a0f\]\/80 { background-color: rgba(245, 246, 250, 0.85); }
+
+/* Code/result text reads better a touch darker on light. */
+[data-theme='light'] .text-green-300 { color: #0f7a3d; }
