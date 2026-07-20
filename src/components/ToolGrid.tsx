@@ -4,6 +4,7 @@ import {
   CATEGORIES,
   TOOLS,
   getTool,
+  isOfflineReady,
   type ToolCategory,
   type ToolMeta,
 } from '../lib/tools'
@@ -31,6 +32,11 @@ const CAT_STYLE: Record<ToolCategory, { grad: string; ring: string; dot: string 
     grad: 'from-emerald-500/30 via-teal-500/20 to-green-500/10',
     ring: 'group-hover:border-emerald-400/60',
     dot: 'bg-emerald-400',
+  },
+  Dev: {
+    grad: 'from-indigo-500/30 via-blue-500/20 to-indigo-500/10',
+    ring: 'group-hover:border-indigo-400/60',
+    dot: 'bg-indigo-400',
   },
 }
 
@@ -62,6 +68,14 @@ function ToolCard({
         {!tool.ready && (
           <span className="absolute left-2 top-2 rounded-full bg-black/50 px-2 py-0.5 text-[10px] text-gray-400">
             Soon
+          </span>
+        )}
+        {tool.ready && !isOfflineReady(tool.id) && (
+          <span
+            title="Downloads an engine/model on first use — needs one online session, then works offline."
+            className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-black/50 px-2 py-0.5 text-[10px] text-amber-300 backdrop-blur"
+          >
+            ⤓ 1st-use download
           </span>
         )}
         {/* Favorite toggle — stops navigation so clicking the star only pins. */}
@@ -100,6 +114,7 @@ const GRID = 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-
 export default function ToolGrid() {
   const [query, setQuery] = useState('')
   const [active, setActive] = useState<ToolCategory | 'All'>('All')
+  const [offlineOnly, setOfflineOnly] = useState(false)
   const [favs, setFavs] = useState<string[]>([])
   const [recents, setRecents] = useState<string[]>([])
   const searchRef = useRef<HTMLInputElement>(null)
@@ -134,6 +149,7 @@ export default function ToolGrid() {
     const q = query.trim().toLowerCase()
     return TOOLS.filter((t) => {
       if (active !== 'All' && t.category !== active) return false
+      if (offlineOnly && !isOfflineReady(t.id)) return false
       if (!q) return true
       return (
         t.name.toLowerCase().includes(q) ||
@@ -141,7 +157,7 @@ export default function ToolGrid() {
         t.category.toLowerCase().includes(q)
       )
     })
-  }, [query, active])
+  }, [query, active, offlineOnly])
 
   // Grouped view (with favorites/recents) only when browsing all with no search.
   const grouped = active === 'All' && !query.trim()
@@ -198,6 +214,21 @@ export default function ToolGrid() {
               <span className="ml-1.5 text-xs text-gray-500">{counts[c]}</span>
             </button>
           ))}
+          <span className="mx-1 self-center text-white/15">|</span>
+          <button
+            onClick={() => setOfflineOnly((v) => !v)}
+            title="Show only tools that work fully offline (no first-use download)."
+            className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
+              offlineOnly
+                ? 'border-emerald-400/60 bg-emerald-500/20 text-white'
+                : 'border-white/10 bg-white/[0.03] text-gray-400 hover:border-white/25 hover:text-gray-200'
+            }`}
+          >
+            🔌 Offline-ready
+            <span className="ml-1.5 text-xs text-gray-500">
+              {TOOLS.filter((t) => isOfflineReady(t.id)).length}
+            </span>
+          </button>
         </div>
       </div>
 

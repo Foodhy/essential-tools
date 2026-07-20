@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import ToolGrid from './components/ToolGrid'
 import PdfMerge from './tools/pdf-merge/PdfMerge'
@@ -57,6 +58,18 @@ import HtmlMarkdown from './tools/html-markdown/HtmlMarkdown'
 import Barcode from './tools/barcode/Barcode'
 import Favicon from './tools/favicon/Favicon'
 import Waveform from './tools/waveform/Waveform'
+
+import CssGradient from './tools/css-gradient/CssGradient'
+import CronBuilder from './tools/cron/CronBuilder'
+
+// Lazy-loaded so heavy editor / formatter deps (CodeMirror, Prettier) land in
+// their own chunks and keep the main bundle under the PWA precache size limit.
+const Playground = lazy(() => import('./tools/playground/Playground'))
+const Formatter = lazy(() => import('./tools/formatter/Formatter'))
+const JsonDiff = lazy(() => import('./tools/json-diff/JsonDiff'))
+const JsonToTs = lazy(() => import('./tools/json-to-ts/JsonToTs'))
+const JsonYaml = lazy(() => import('./tools/json-yaml/JsonYaml'))
+const JsonToon = lazy(() => import('./tools/json-toon/JsonToon'))
 
 export default function App() {
   return (
@@ -120,6 +133,56 @@ export default function App() {
         <Route path="/data/barcode" element={<Barcode />} />
         <Route path="/image/favicon" element={<Favicon />} />
         <Route path="/av/waveform" element={<Waveform />} />
+        <Route
+          path="/data/playground"
+          element={
+            <Suspense fallback={<div className="p-8 text-gray-400">Loading…</div>}>
+              <Playground />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/dev/json-diff"
+          element={
+            <Suspense fallback={<div className="p-8 text-gray-400">Loading…</div>}>
+              <JsonDiff />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/dev/json-to-ts"
+          element={
+            <Suspense fallback={<div className="p-8 text-gray-400">Loading…</div>}>
+              <JsonToTs />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/dev/json-yaml"
+          element={
+            <Suspense fallback={<div className="p-8 text-gray-400">Loading…</div>}>
+              <JsonYaml />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/dev/json-toon"
+          element={
+            <Suspense fallback={<div className="p-8 text-gray-400">Loading…</div>}>
+              <JsonToon />
+            </Suspense>
+          }
+        />
+        <Route path="/dev/css-gradient" element={<CssGradient />} />
+        <Route path="/dev/cron" element={<CronBuilder />} />
+        <Route
+          path="/dev/formatter"
+          element={
+            <Suspense fallback={<div className="p-8 text-gray-400">Loading…</div>}>
+              <Formatter />
+            </Suspense>
+          }
+        />
         <Route path="*" element={<ToolGrid />} />
       </Routes>
     </BrowserRouter>

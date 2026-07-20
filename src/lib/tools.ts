@@ -1,4 +1,4 @@
-export type ToolCategory = 'PDF' | 'Image' | 'Data' | 'Audio/Video'
+export type ToolCategory = 'PDF' | 'Image' | 'Data' | 'Audio/Video' | 'Dev'
 
 export interface ToolMeta {
   id: string
@@ -526,10 +526,107 @@ export const TOOLS: ToolMeta[] = [
     path: '/av/waveform',
     ready: true,
   },
+  {
+    id: 'playground',
+    name: 'Code Playground',
+    description: 'Paste HTML, CSS & JS and see the page live.',
+    category: 'Dev',
+    icon: '🧩',
+    path: '/data/playground',
+    ready: true,
+  },
+  {
+    id: 'json-diff',
+    name: 'JSON Diff & Viewer',
+    description: 'Explore, search and compare two JSON documents.',
+    category: 'Dev',
+    icon: '🧬',
+    path: '/dev/json-diff',
+    ready: true,
+  },
+  {
+    id: 'json-to-ts',
+    name: 'JSON → TypeScript',
+    description: 'Generate TypeScript interfaces from a JSON sample.',
+    category: 'Dev',
+    icon: '🧾',
+    path: '/dev/json-to-ts',
+    ready: true,
+  },
+  {
+    id: 'json-yaml',
+    name: 'JSON ↔ YAML',
+    description: 'Convert between JSON and YAML, both directions.',
+    category: 'Dev',
+    icon: '🔧',
+    path: '/dev/json-yaml',
+    ready: true,
+  },
+  {
+    id: 'json-toon',
+    name: 'JSON ↔ TOON',
+    description: 'Convert JSON to token-efficient TOON (for LLMs) and back.',
+    category: 'Dev',
+    icon: '🪙',
+    path: '/dev/json-toon',
+    ready: true,
+  },
+  {
+    id: 'formatter',
+    name: 'Code Formatter',
+    description: 'Beautify JSON, JS, CSS, HTML, YAML & more (Prettier).',
+    category: 'Dev',
+    icon: '✨',
+    path: '/dev/formatter',
+    ready: true,
+  },
+  {
+    id: 'css-gradient',
+    name: 'CSS Gradient Generator',
+    description: 'Design a gradient visually and copy the CSS.',
+    category: 'Dev',
+    icon: '🌈',
+    path: '/dev/css-gradient',
+    ready: true,
+  },
+  {
+    id: 'cron',
+    name: 'Cron Expression Builder',
+    description: 'Explain a cron schedule and preview the next runs.',
+    category: 'Dev',
+    icon: '⏰',
+    path: '/dev/cron',
+    ready: true,
+  },
 ]
 
-export const CATEGORIES: ToolCategory[] = ['PDF', 'Image', 'Audio/Video', 'Data']
+export const CATEGORIES: ToolCategory[] = ['PDF', 'Image', 'Audio/Video', 'Data', 'Dev']
 
 export function getTool(id: string): ToolMeta | undefined {
   return TOOLS.find((t) => t.id === id)
+}
+
+/**
+ * Tools that fetch a large engine or AI model over the network the first time
+ * they run (ffmpeg.wasm core, the Tesseract OCR language data, the imgly
+ * background-removal model). These assets are self-hosted (no third-party
+ * backend) but are too big to sit in the offline cache, so they need one online
+ * session before they work offline. Everything else is fully self-contained.
+ */
+export const NEEDS_DOWNLOAD = new Set<string>([
+  'ocr',
+  'bg-remove',
+  'extract-audio',
+  'av-convert',
+  'video-trim',
+  'video-to-gif',
+  'audio-convert',
+  'audio-trim',
+  'video-compress',
+  'extract-frames',
+])
+
+/** True when a tool works fully offline with no extra runtime download. */
+export function isOfflineReady(id: string): boolean {
+  return !NEEDS_DOWNLOAD.has(id)
 }
