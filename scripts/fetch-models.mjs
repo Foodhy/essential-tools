@@ -4,7 +4,7 @@
 // once after cloning. No external CDN is contacted at app runtime; everything
 // is served from the app's own origin and cached on first use.
 
-import { cp, mkdir, access, readFile } from 'node:fs/promises'
+import { cp, mkdir, access, readFile, writeFile, rm } from 'node:fs/promises'
 import { createWriteStream } from 'node:fs'
 import { pipeline } from 'node:stream/promises'
 import { Readable } from 'node:stream'
@@ -34,12 +34,24 @@ async function download(url, dest) {
 }
 
 // 1. ffmpeg.wasm core
+// Cloudflare Pages caps a single site asset at 25 MiB. ffmpeg-core.wasm is
+// ~31 MiB, so we split it into <25 MiB parts that the runtime reassembles into
+// one Blob URL (see src/lib/ffmpeg.ts). The JS loader is small and copied as-is.
 console.log('ffmpeg core…')
 const ffSrc = `${root}node_modules/@ffmpeg/core/dist/esm`
 await mkdir(`${pub}/ffmpeg`, { recursive: true })
-for (const f of ['ffmpeg-core.js', 'ffmpeg-core.wasm']) {
-  await cp(`${ffSrc}/${f}`, `${pub}/ffmpeg/${f}`)
+await cp(`${ffSrc}/ffmpeg-core.js`, `${pub}/ffmpeg/ffmpeg-core.js`)
+const PART = 16 * 1024 * 1024
+const wasm = await readFile(`${ffSrc}/ffmpeg-core.wasm`)
+const parts = []
+for (let i = 0, off = 0; off < wasm.length; i++, off += PART) {
+  const name = `ffmpeg-core.wasm.part${i}`
+  await writeFile(`${pub}/ffmpeg/${name}`, wasm.subarray(off, off + PART))
+  parts.push(name)
 }
+await writeFile(`${pub}/ffmpeg/ffmpeg-core.wasm.json`, JSON.stringify({ parts }))
+// Drop the single-file core from earlier runs (it exceeds the Pages limit).
+await rm(`${pub}/ffmpeg/ffmpeg-core.wasm`, { force: true })
 
 // 2. tesseract engine
 console.log('tesseract engine…')

@@ -14,6 +14,24 @@ const BASE = '/ffmpeg'
 
 export type ProgressFn = (ratio: number) => void
 
+/**
+ * Cloudflare Pages rejects assets over 25 MiB, but ffmpeg-core.wasm is ~31 MiB.
+ * The fetch-models script splits it into parts (listed in ffmpeg-core.wasm.json);
+ * here we fetch every part, concatenate them and hand ffmpeg a single Blob URL.
+ * Falls back to a single wasm file when the manifest is absent (local dev).
+ */
+async function coreWasmURL(): Promise<string> {
+  const manifest = await fetch(`${BASE}/ffmpeg-core.wasm.json`)
+  if (!manifest.ok) {
+    return toBlobURL(`${BASE}/ffmpeg-core.wasm`, 'application/wasm')
+  }
+  const { parts } = (await manifest.json()) as { parts: string[] }
+  const buffers = await Promise.all(
+    parts.map(async (name) => new Uint8Array(await (await fetch(`${BASE}/${name}`)).arrayBuffer())),
+  )
+  return URL.createObjectURL(new Blob(buffers, { type: 'application/wasm' }))
+}
+
 export async function getFFmpeg(): Promise<FFmpeg> {
   if (instance) return instance
   if (!loadPromise) {
@@ -21,7 +39,7 @@ export async function getFFmpeg(): Promise<FFmpeg> {
       const ff = new FFmpeg()
       await ff.load({
         coreURL: await toBlobURL(`${BASE}/ffmpeg-core.js`, 'text/javascript'),
-        wasmURL: await toBlobURL(`${BASE}/ffmpeg-core.wasm`, 'application/wasm'),
+        wasmURL: await coreWasmURL(),
       })
       instance = ff
       return ff
